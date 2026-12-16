@@ -1,0 +1,20 @@
+{
+  "slug": "fictional-coffee-sample",
+  "title": "Fictional coffee sample: a simple brew note",
+  "h1": "A fictional coffee sample for your website",
+  "metaDescription": "Fictional sample data for Example Coffee Roasters. Check that your articles page renders this example before connecting your own posts.",
+  "bodyHtml": "<p>This is fictional sample data from Example Coffee Roasters in the made-up city of Sample Harbor.</p><h2>Start with a brew note</h2><p>Keep a short note about the grind and the taste of each cup. Change one thing, then try again.</p><h2>Make this your own</h2><p>Replace this fictional sample with a reviewed article from your own source posts when you are ready.</p>",
+  "faqs": [
+    {
+      "q": "Is this a real business?",
+      "a": "No. Every detail in this sample is fictional."
+    }
+  ],
+  "takeaways": [
+    "This is fictional sample data."
+  ],
+  "video": null,
+  "datePublished": "2026-01-01T00:00:00.000Z",
+  "dateModified": "2026-01-01T00:00:00.000Z",
+  "readMinutes": 1
+}

@@ -1,0 +1,13 @@
+{
+  "name": "search-from-social-kit",
+  "owner": {
+    "name": "Search From Social"
+  },
+  "plugins": [
+    {
+      "name": "search-from-social",
+      "description": "Turn your own social posts into website articles and clips, starting with local drafts.",
+      "source": "./"
+    }
+  ]
+}

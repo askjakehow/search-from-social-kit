@@ -1,0 +1,1 @@
+All files here are fictional sample data. Example Coffee Roasters and Sample Harbor do not represent a real business, place, person or post. No video is supplied: the demo must work from caption and transcript sidecars alone. The promotion is deliberately too thin for an article.

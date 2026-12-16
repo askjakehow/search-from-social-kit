@@ -1,0 +1,48 @@
+{
+  "id": "example",
+  "name": "Example Coffee Roasters (fictional)",
+  "publisher": "none",
+  "source": "folder",
+  "sourcePath": "examples/sample-posts",
+  "prCap": 2,
+  "draft": true,
+  "llm": {
+    "provider": "mock",
+    "model": "mock"
+  },
+  "website": {
+    "baseUrl": "https://example.invalid",
+    "inventoryFile": "site-inventory.json"
+  },
+  "location": {
+    "city": "Sample Harbor",
+    "state": "Fictional",
+    "geoLabel": "Sample Harbor (fictional)",
+    "areas": [
+      "Sample Harbor"
+    ]
+  },
+  "factsFile": "facts.json",
+  "voiceFile": "brand-voice.json",
+  "taxonomy": [
+    {
+      "id": "coffee",
+      "label": "coffee",
+      "keywords": [
+        "coffee",
+        "grind",
+        "beans",
+        "filter"
+      ],
+      "hubUrl": "/coffee",
+      "collection": null,
+      "commercial": 0.8
+    }
+  ],
+  "articles": {
+    "alwaysLink": [
+      "/coffee",
+      "/about"
+    ]
+  }
+}

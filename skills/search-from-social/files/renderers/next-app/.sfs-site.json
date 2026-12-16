@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "articlesDir": "content/sfs/articles",
+  "videoDataDir": "content/sfs/clips",
+  "videosDir": "public/sfs-videos",
+  "articleBasePath": "/articles",
+  "rendererFiles": [
+    "scripts/sfs-content.mjs",
+    "src/components/SfsVideos.jsx",
+    "app/articles/page.jsx",
+    "app/articles/[slug]/page.jsx"
+  ]
+}

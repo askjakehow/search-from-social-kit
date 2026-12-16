@@ -1,0 +1,60 @@
+name: Search From Social
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: sfs-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+      SFS_GITHUB_TOKEN: ${{ secrets.SFS_GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.SFS_GITHUB_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Remove this step when the kit is already a dependency of the website.
+      # The kit is installed from source until an npm release exists.
+      - run: npm install --no-save --package-lock=false github:askjakehow/search-from-social-kit
+      - uses: actions/cache/restore@v4
+        with:
+          path: .sfs
+          key: sfs-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sfs-${{ github.repository_id }}-
+      - name: Install media tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Generate drafts (configuration defaults to publisher none)
+        run: npx sfs run
+      - name: Add run report
+        if: always()
+        run: if [ -f .sfs/report.md ]; then cat .sfs/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sfs-drafts-${{ github.run_id }}
+          path: .sfs/drafts
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .sfs
+          key: sfs-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}

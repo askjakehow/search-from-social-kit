@@ -1,0 +1,19 @@
+{
+  "name": "search-from-social-kit",
+  "version": "0.1.0",
+  "description": "Turn your Instagram into a living website. Local drafts and draft pull requests for your own site.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/askjakehow/search-from-social-kit.git" },
+  "bin": { "sfs": "bin/sfs.mjs" },
+  "files": ["bin", "src", "migrations", "templates", "examples", "clients/example", "skills", "SKILL.md", "AGENT.md", "docs"],
+  "scripts": {
+    "sfs": "node --no-warnings --import tsx src/cli.ts",
+    "demo": "node --no-warnings --import tsx src/cli.ts demo",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "@anthropic-ai/sdk": "^0.133.0", "tsx": "^4.23.15", "zod": "^4.6.6" },
+  "devDependencies": { "@types/node": "^22.20.5", "esbuild": "^0.28.2", "typescript": "^7.0.2", "vitest": "^5.0.3" }
+}

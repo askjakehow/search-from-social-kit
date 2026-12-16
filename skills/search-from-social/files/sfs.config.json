@@ -1,0 +1,40 @@
+{
+  "id": "example",
+  "name": "Example business (fictional sample)",
+  "publisher": "none",
+  "source": "folder",
+  "sourcePath": "sfs/sample-posts",
+  "prCap": 2,
+  "draft": true,
+  "adapter": "json-files",
+  "articlesDir": "content/sfs/articles",
+  "clipsDir": "content/sfs/clips",
+  "videosDir": "public/sfs-videos",
+  "articleBasePath": "/articles",
+  "website": {
+    "baseUrl": "https://example.invalid"
+  },
+  "taxonomy": [
+    {
+      "id": "coffee",
+      "label": "coffee",
+      "keywords": [
+        "coffee",
+        "beans",
+        "filter",
+        "grind"
+      ],
+      "hubUrl": "/",
+      "commercial": 0.8
+    }
+  ],
+  "llm": {
+    "provider": "mock",
+    "model": "mock"
+  },
+  "budget": {
+    "monthlyUsd": 10,
+    "perArticleUsd": 1,
+    "hardStop": true
+  }
+}

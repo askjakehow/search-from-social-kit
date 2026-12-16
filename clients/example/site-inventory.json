@@ -1,0 +1,21 @@
+{
+  "_note": "Fictional sample data; all paths are synthetic.",
+  "pages": [
+    {
+      "url": "/coffee",
+      "title": "Coffee guide",
+      "description": "Coffee from our team",
+      "text": "",
+      "kind": "hub"
+    },
+    {
+      "url": "/about",
+      "title": "About our fictional team",
+      "description": "Fictional sample business",
+      "text": "",
+      "kind": "hub"
+    }
+  ],
+  "redirects": [],
+  "collections": {}
+}

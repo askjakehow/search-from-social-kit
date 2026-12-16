@@ -1,0 +1,7 @@
+---
+import { articles } from '../../../scripts/sfs-content.mjs';
+import Videos from '../../components/SfsVideos.astro';
+export function getStaticPaths() { return articles().map(a => ({ params:{ slug:a.slug }, props:{ a } })); }
+const { a } = Astro.props;
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{a.title}</title><meta name="description" content={a.metaDescription}/></head><body><main><a href="/articles">Articles</a><article><h1>{a.h1}</h1><time>{a.datePublished}</time><div set:html={a.bodyHtml}/>{a.video && <a href={a.video.url}>{a.video.caption}</a>}{a.faqs.map(f => <section><h2>{f.q}</h2><p>{f.a}</p></section>)}</article><Videos route={"/articles/"+a.slug}/></main></body></html>

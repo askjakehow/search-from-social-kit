@@ -1,0 +1,18 @@
+{
+  "_note": "Fictional sample data. No real business, location, price or person.",
+  "business": {
+    "name": "Example Coffee Roasters (fictional)",
+    "shortName": "Example Coffee",
+    "address": "Sample Harbor (fictional)",
+    "phone": ""
+  },
+  "offers": [],
+  "prices": [],
+  "schedule": [],
+  "people": [],
+  "generalKnowledge": [
+    "Example Coffee",
+    "Sample Harbor",
+    "Coffee Roasters"
+  ]
+}

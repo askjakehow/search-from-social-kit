@@ -1,0 +1,18 @@
+{
+  "_note": "Fictional sample data.",
+  "summary": "Plain, calm notes from a fictional coffee team.",
+  "do": [
+    "Use short sentences and source words."
+  ],
+  "dont": [
+    "Invent claims or quotes."
+  ],
+  "vocabulary": {
+    "prefer": [
+      "cup",
+      "brew"
+    ],
+    "avoid": []
+  },
+  "readingGradeTarget": 8
+}

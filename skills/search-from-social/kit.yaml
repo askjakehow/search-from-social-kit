@@ -1,0 +1,34 @@
+name: search-from-social
+version: 0.1.0
+description: Self-hosted Instagram-to-website drafts. No secrets needed for samples.
+secrets:
+  IG_USER_ID:
+    required: false
+    required_when: source is instagram
+    description: Instagram-scoped ID of your own role-added professional account.
+  IG_ACCESS_TOKEN:
+    required: false
+    required_when: source is instagram
+    description: Valid long-lived Instagram Login token for your own account; refresh before expiry.
+  ANTHROPIC_API_KEY:
+    required: false
+    required_when: llm.provider is anthropic
+    description: Your Anthropic API key. Set privately in Actions or your shell.
+  OPENAI_API_KEY:
+    required: false
+    required_when: llm.provider is openai
+    description: Optional OpenAI-compatible LLM key; also enables Whisper when no transcript sidecar exists.
+  SFS_GITHUB_TOKEN:
+    required: false
+    description: Optional fine-grained PAT for this website, Contents and Pull requests read/write. Enables automatic preview/check events.
+env:
+  OPENAI_BASE_URL:
+    required: false
+    description: Optional OpenAI-compatible API base including /v1. Defaults to https://api.openai.com/v1; also used by Whisper. Set as an Actions variable.
+  GITHUB_TOKEN:
+    required: false
+    required_when: publisher is pull_request and SFS_GITHUB_TOKEN is absent
+    description: Built-in Actions token. The workflow grants contents/pull-requests write; repository Actions settings must allow PR creation.
+  PRICE_TABLE_JSON:
+    required: false
+    description: Optional JSON model price overrides in USD per million input/output/cacheRead tokens. Prefer llm.prices in sfs.config.json.

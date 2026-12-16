@@ -1,0 +1,10 @@
+{
+  "name": "fictional-reference",
+  "scripts": {
+    "build": "node scripts/sfs-render.mjs && vite build"
+  },
+  "dependencies": {
+    "vite": "latest",
+    "react": "latest"
+  }
+}

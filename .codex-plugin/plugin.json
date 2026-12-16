@@ -1,0 +1,6 @@
+{
+  "name": "search-from-social",
+  "description": "Turn your own social posts into website articles and clips, starting with local drafts.",
+  "version": "0.1.0",
+  "skills": "./skills/"
+}

@@ -1,0 +1,5 @@
+---
+import { clips } from '../../scripts/sfs-content.mjs';
+const videos = clips(Astro.props.route);
+---
+<section aria-label="Videos">{videos.map(c => <figure>{c.src ? <video controls preload="metadata" src={c.src} poster={c.poster || undefined} aria-label={c.description}/> : c.instagramUrl ? <a href={c.instagramUrl}>Watch the original post</a> : <p>Transcript-only source</p>}<figcaption>{c.caption}</figcaption></figure>)}</section>

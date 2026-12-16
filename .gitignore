@@ -1,0 +1,10 @@
+node_modules/
+.sfs/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+coverage/
+*.tgz
